@@ -1,13 +1,23 @@
 import { ShowCard } from '@/components/ShowCard'
 import { ShowCardSkeleton } from '@/components/ShowCardSkeleton'
 import { ShowGrid } from '@/components/ShowGrid'
-import { useTopShows } from '@/hooks/useTopShows'
+import type { Show } from '@/api/tvmaze'
 
-const SECTION_LABEL = 'Top rated shows'
+interface ShowsSectionProps {
+  status: 'loading' | 'success' | 'error'
+  shows: Show[]
+  label: string
+  skeletonCount: number
+  emptyMessage: string
+}
 
-export function ShowsSection({ count }: { count: number }) {
-  const { status, shows } = useTopShows(count)
-
+export function ShowsSection({
+  status,
+  shows,
+  label,
+  skeletonCount,
+  emptyMessage,
+}: ShowsSectionProps) {
   if (status === 'error') {
     return (
       <p role="alert" className="text-destructive">
@@ -18,12 +28,12 @@ export function ShowsSection({ count }: { count: number }) {
 
   if (status === 'loading') {
     return (
-      <section aria-busy="true" aria-label={SECTION_LABEL}>
+      <section aria-busy="true" aria-label={label}>
         <p className="sr-only" role="status">
           Loading shows…
         </p>
         <ShowGrid>
-          {Array.from({ length: count }, (_, i) => (
+          {Array.from({ length: skeletonCount }, (_, i) => (
             <li key={i}>
               <ShowCardSkeleton />
             </li>
@@ -34,11 +44,15 @@ export function ShowsSection({ count }: { count: number }) {
   }
 
   if (shows.length === 0) {
-    return <p className="text-muted-foreground">No shows found.</p>
+    return (
+      <p role="status" className="break-words text-muted-foreground">
+        {emptyMessage}
+      </p>
+    )
   }
 
   return (
-    <section aria-busy="false" aria-label={SECTION_LABEL}>
+    <section aria-busy="false" aria-label={label}>
       <ShowGrid>
         {shows.map((show) => (
           <li key={show.id}>

@@ -28,3 +28,38 @@ export async function fetchTopShows(
     )
     .slice(0, limit)
 }
+
+/** Keeps only letters and digits, so "Spider-Man" equals "spider man". */
+function normalizeName(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[^\p{L}\p{N}]/gu, '')
+    .toLowerCase()
+}
+
+/**
+ * Searches TVMaze by show name. The API search is fuzzy, so only shows
+ * whose name contains `query` are kept, in the API's relevance order.
+ * Case, spaces, punctuation and diacritics are ignored.
+ */
+export async function searchShows(
+  query: string,
+  signal?: AbortSignal,
+): Promise<Show[]> {
+  const res = await fetch(
+    `${API_BASE}/search/shows?q=${encodeURIComponent(query)}`,
+    { signal },
+  )
+  if (!res.ok) {
+    throw new Error(`TVMaze request failed: ${res.status}`)
+  }
+  const results = (await res.json()) as { score: number; show: Show }[]
+  const needle = normalizeName(query)
+  // A query without letters or digits would match every name.
+  if (needle === '') {
+    return []
+  }
+  return results
+    .map(({ show }) => show)
+    .filter((show) => normalizeName(show.name).includes(needle))
+}

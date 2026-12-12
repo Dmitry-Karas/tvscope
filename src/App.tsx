@@ -1,8 +1,20 @@
+import { useState } from 'react'
+import { SearchForm } from '@/components/SearchForm'
+import { SearchResults } from '@/components/SearchResults'
 import { ShowsSection } from '@/components/ShowsSection'
+import { useTopShows } from '@/hooks/useTopShows'
 
 const SHOW_COUNT = 20
 
 function App() {
+  const { status, shows } = useTopShows(SHOW_COUNT)
+  // `id` changes on every submit, so repeating a failed query retries it.
+  const [search, setSearch] = useState({ id: 0, query: '' })
+
+  function handleSearch(query: string) {
+    setSearch((prev) => ({ id: prev.id + 1, query }))
+  }
+
   return (
     <div className="min-h-svh bg-background text-foreground">
       <header className="border-b">
@@ -12,7 +24,18 @@ function App() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-6">
-        <ShowsSection count={SHOW_COUNT} />
+        <SearchForm onSearch={handleSearch} />
+        {search.query ? (
+          <SearchResults key={search.id} query={search.query} />
+        ) : (
+          <ShowsSection
+            status={status}
+            shows={shows}
+            label="Top rated shows"
+            skeletonCount={SHOW_COUNT}
+            emptyMessage="No shows found."
+          />
+        )}
       </main>
     </div>
   )
