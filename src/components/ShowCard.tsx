@@ -14,7 +14,7 @@ export function ShowCard({ show }: { show: Show }) {
         className={cn(
           cardClassName,
           'relative cursor-pointer transition duration-200 hover:shadow-xl hover:ring-foreground/40 dark:hover:ring-foreground/50 motion-safe:hover:scale-103',
-          'has-focus-visible:ring-3 has-focus-visible:ring-ring',
+          'has-focus-visible:ring-3 has-focus-visible:ring-ring dark:has-focus-visible:ring-ring',
           !show.image && 'pt-0',
         )}
       >
