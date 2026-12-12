@@ -5,6 +5,17 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>tvscope</title>
+    <script>
+      // Runs before the first paint, so a saved dark theme does not flash white.
+      // Same storage key as in src/hooks/useTheme.ts.
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark')
+        }
+      } catch {
+        // Storage is blocked: keep the light theme.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
