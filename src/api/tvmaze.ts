@@ -3,8 +3,21 @@ const API_BASE = 'https://api.tvmaze.com'
 export interface Show {
   id: number
   name: string
+  type: string | null
+  language: string | null
+  genres: string[]
+  status: string | null
+  runtime: number | null
+  averageRuntime: number | null
+  /** ISO dates, for example "2013-06-24". */
+  premiered: string | null
+  ended: string | null
+  network: { name: string } | null
+  webChannel: { name: string } | null
   image: { medium: string; original: string } | null
   rating: { average: number | null }
+  /** HTML. */
+  summary: string | null
 }
 
 /**
