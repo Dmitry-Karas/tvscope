@@ -17,7 +17,7 @@ function App() {
   }
 
   return (
-    <div className="min-h-svh bg-background text-foreground">
+    <div className="flex min-h-svh flex-col bg-background text-foreground">
       <header className="border-b">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
           <h1 className="font-heading text-2xl font-semibold">tvscope</h1>
@@ -25,7 +25,7 @@ function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
         <SearchForm onSearch={handleSearch} />
         {search.query ? (
           <SearchResults key={search.id} query={search.query} />
@@ -39,6 +39,19 @@ function App() {
           />
         )}
       </main>
+
+      {/* The TVMaze API license (CC BY-SA) requires a link back to TVmaze. */}
+      <footer className="border-t">
+        <p className="mx-auto max-w-6xl px-4 py-4 text-sm text-muted-foreground">
+          Data from{' '}
+          <a
+            href="https://www.tvmaze.com"
+            className="rounded-sm underline underline-offset-4 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring"
+          >
+            TVmaze
+          </a>
+        </p>
+      </footer>
     </div>
   )
 }
